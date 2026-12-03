@@ -1,0 +1,113 @@
+/* Crimson Circuit — dark pit-lane styling. The HUD stays at the edges so
+   the road is never covered. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #101216; height: 100%; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f1f3f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#stage {
+  position: relative;
+  width: min(100vw, 160vh);
+  aspect-ratio: 1280 / 800;
+  max-height: 100vh;
+}
+#game { display: block; width: 100%; height: 100%; background: #3f8f3a; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.hud-top {
+  position: absolute; top: 14px; display: flex; gap: 10px;
+}
+.hud-left { left: 14px; }
+.hud-right { right: 14px; }
+.hud-box {
+  background: rgba(10, 12, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 7px 12px;
+  display: flex; flex-direction: column; line-height: 1.15;
+}
+.hud-box.big { border-color: #e03131; }
+.hud-label { font-size: 11px; letter-spacing: 0.14em; color: #adb5bd; }
+.hud-box span:last-child { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hud-box.big span:last-child { font-size: 28px; color: #ffd43b; }
+#hud-msg {
+  position: absolute; left: 50%; top: 34%; transform: translateX(-50%);
+  font-size: 54px; font-weight: 900; letter-spacing: 0.08em;
+  color: #fff; text-shadow: 0 3px 0 rgba(0,0,0,0.45);
+  display: none;
+}
+#minimap {
+  position: absolute; left: 14px; bottom: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25); border-radius: 8px;
+}
+.hud-speed {
+  position: absolute; right: 16px; bottom: 12px;
+  background: rgba(10, 12, 16, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px; padding: 6px 14px; text-align: right;
+}
+.hud-speed span:first-child { font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.hud-unit { font-size: 14px; color: #adb5bd; margin-left: 6px; }
+.hud-buttons { position: absolute; right: 14px; top: 96px; display: flex; gap: 8px; pointer-events: auto; }
+.hud-buttons button, .finish-buttons button, #btn-start {
+  font: inherit; font-weight: 700; cursor: pointer;
+  background: #e03131; color: #fff; border: none; border-radius: 8px;
+  padding: 9px 16px; letter-spacing: 0.04em;
+}
+.hud-buttons button { background: rgba(10, 12, 16, 0.72); border: 1px solid rgba(255,255,255,0.25); padding: 7px 10px; font-size: 13px; }
+.hud-buttons button:hover { background: #e03131; }
+
+/* ---- On-screen pedals (mouse play) ---- */
+#pedals { position: absolute; inset: auto 0 0 0; pointer-events: none; display: flex; justify-content: space-between; padding: 0 250px 86px; }
+.pedal-group { display: flex; gap: 10px; pointer-events: auto; }
+#pedals button {
+  width: 64px; height: 56px; border-radius: 10px; font-size: 22px; font-weight: 800;
+  color: #fff; background: rgba(10, 12, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.35); cursor: pointer;
+  touch-action: none; user-select: none;
+}
+#pedals button:active { background: #e03131; }
+#pedal-brake { font-size: 13px; letter-spacing: 0.05em; }
+
+/* ---- Overlays ---- */
+.overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 10, 14, 0.55);
+}
+.panel {
+  background: rgba(16, 18, 22, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px; padding: 30px 38px; max-width: 620px; text-align: center;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+}
+.panel h1 {
+  margin: 0 0 6px; font-size: 64px; line-height: 0.95; font-weight: 900;
+  letter-spacing: 0.02em; color: #e03131;
+  text-shadow: 0 3px 0 #7f1d1d;
+}
+.panel h2 { margin: 0 0 14px; font-size: 44px; font-weight: 900; color: #ffd43b; }
+.tagline { margin: 0 0 14px; color: #ced4da; font-size: 17px; }
+.rules { margin: 0 0 16px; color: #e9ecef; font-size: 15px; line-height: 1.5; }
+.controls {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px;
+  text-align: left; font-size: 14px; color: #adb5bd; margin: 0 0 12px;
+}
+.controls b { color: #fff; }
+.mouse-note { font-size: 13px; color: #868e96; margin: 0 0 18px; }
+#btn-start { font-size: 20px; padding: 13px 34px; }
+#btn-start:hover { background: #c92a2a; }
+.foot { font-size: 12px; color: #868e96; margin: 16px 0 0; }
+#finish-table { width: 100%; border-collapse: collapse; margin: 0 0 20px; font-variant-numeric: tabular-nums; }
+#finish-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: left; font-size: 16px; }
+#finish-table td:first-child { font-weight: 900; width: 40px; }
+#finish-table td:nth-child(3), #finish-table td:nth-child(4) { text-align: right; }
+#finish-table tr.you td { color: #ffd43b; font-weight: 700; }
+#finish-table .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.finish-buttons { display: flex; gap: 10px; justify-content: center; }
+.finish-buttons button:last-child { background: rgba(255,255,255,0.14); }
